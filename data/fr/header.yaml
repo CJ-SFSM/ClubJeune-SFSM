@@ -34,14 +34,14 @@ menuitems:
         link: "/ateliers/"
       - title: "Dispositif Cocon"
         link: "/dispositif_cocon/"
-  - title: "RCJSM 2026"
-    link: "/rcjsm_2026/"
+  - title: "RCJSM 2027"
+    link: "/rcjsm_2027/"
     items:
-      - title: "Présentation des Rencontres 2026"
-        link: "/rcjsm_2026/"
+      - title: "Présentation des Rencontres 2027"
+        link: "/rcjsm_2027/"
       - title: "Nos sponsors & Partenaires"
-        link: "/rcjsm_sponsors_2026/"
-      - title: "Déposer votre résumé (RCJSM 2026)"
+        link: "/rcjsm_sponsors_2027/"
+      - title: "Déposer votre résumé (RCJSM 2027)"
         link: "/abstract_rcjsm/"
   - title: "Emploi"
     link: "/jobs/"
@@ -58,4 +58,4 @@ cta:
   active: false
   title: Get started
   link: /get-started/
-preheader: 
+preheader:
