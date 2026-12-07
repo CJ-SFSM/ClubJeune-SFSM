@@ -22,8 +22,9 @@
         </div>
         {{ end }}
     </div>
+    {{- $cover := page.Params.cover_image | default page.Params.image -}}
     {{- $imageInContent := false -}}
-    {{- with page.Params.image -}}
+    {{- with $cover -}}
         {{- $imageLink := printf "](%s)" . -}}
         {{- range findRE `!\[[^\]]*\]\([^\)]+\)` page.RawContent -}}
             {{- if in . $imageLink -}}
@@ -33,14 +34,16 @@
     {{- end -}}
     {{ if not $imageInContent }}
     <div class="container wide">
-        {{- $postimage := `/uploads/gallery/01.jpg` -}}
-        {{- if page.Params.image -}}
-            {{- $postimage = page.Params.image -}}
+        {{- $postimage := $cover | default `/uploads/gallery/01.jpg` -}}
+        {{- if not page.Params.cover_image -}}
+            {{- with resources.GetMatch $postimage -}}
+                {{- $image := .Fit `1600x800 jpg q50` -}}
+                {{- $basePath := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+                {{- $postimage = strings.TrimPrefix $basePath $image.RelPermalink -}}
+            {{- end -}}
         {{- end -}}
-        {{- if (resources.GetMatch $postimage) -}}
-            {{- $postimage = ((resources.GetMatch $postimage).Fit `1600x800 jpg q50`).RelPermalink -}}
-        {{- end -}}
-        <img src="{{ $postimage }}" alt="{{ .Title }}" class="featuredimage" />
+        <img src="{{ $postimage }}" alt="{{ page.Title }}" class="featuredimage"
+            {{- with page.Params.cover_width }} style="width: {{ int . }}px; height: auto; margin: 0 auto 1.5rem;"{{ end }} />
     </div>
     {{ end }}
     <div class="container post">

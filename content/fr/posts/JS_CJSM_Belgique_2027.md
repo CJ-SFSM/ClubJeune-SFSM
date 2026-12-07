@@ -1,6 +1,9 @@
 ---
 title: Rencontres Club Jeune de la Spectrométrie de Masse - 2027
-image: /uploads/actualite/Logo_RCJSM_2027.png
+image: /uploads/actualite/Logo_RCJSM_2027_HD.png
+cover_image: /uploads/actualite/Logo_RCJSM_2027_HD.png
+cover_width: 256
+thumbnail_max_height: 160
 date: 2026-11-28
 tags: 
 --- 

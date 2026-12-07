@@ -24,7 +24,9 @@
                         {{- if .Params.image -}}
                             <a href="{{ .RelPermalink }}">
                                 <div class="img">
-                                    <img data-src="{{ .Params.image | relURL }}" alt="{{ .Title }}" style="cursor: pointer;" onclick="document.location.href='{{ .RelPermalink }}';" />
+                                    <img data-src="{{ .Params.image | relURL }}" alt="{{ .Title }}"
+                                         style="cursor: pointer;{{ with .Params.thumbnail_max_height }} max-height: {{ int . }}px; margin-inline: auto;{{ end }}"
+                                         onclick="document.location.href='{{ .RelPermalink }}';" />
                                 </div>
                             </a>
                         {{- end -}}
