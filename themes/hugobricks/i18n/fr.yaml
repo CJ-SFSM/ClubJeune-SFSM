@@ -32,7 +32,7 @@ abstract.other:
 abstract.text:
   other: "Résumé (texte continu)"
 abstract.text_hint:
-  other: "Sans mise en forme, sans listes ; 300 mots max ; si ajout de référence mettre entre \"[]\" le n° de l'incice et précisez la référence dans la section suivante. "
+  other: "Sans mise en forme, sans listes ; 300 mots max ; si ajout de référence mettre entre \"[]\" le n° de l'indice et précisez la référence dans la section suivante. "
 abstract.text_placeholder:
   other: "Collez ici le résumé au format “Résumé” du template."
 abstract.reference_help:
